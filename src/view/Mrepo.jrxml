@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1fe142d8-1ac8-4d63-8bb8-5e3592b23272">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+    c.name AS customer_name,
+    p.pname AS product_name,
+    ip.volume AS volume_issued,
+    ip.total_price
+FROM
+    issueProduct ip
+JOIN
+    customer c ON ip.customer_id = c.id
+JOIN
+    product p ON ip.product_id = p.id
+WHERE
+    DATE_FORMAT(ip.issue_date, '%Y-%m') = '2025-08'
+ORDER BY
+    c.name ASC, ip.issue_date ASC;]]>
+	</queryString>
+	<field name="customer_name" class="java.lang.String"/>
+	<field name="product_name" class="java.lang.String"/>
+	<field name="volume_issued" class="java.lang.Integer"/>
+	<field name="total_price" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="70" splitType="Stretch">
+			<staticText>
+				<reportElement x="100" y="17" width="361" height="35" backcolor="#FFFFFF" uuid="380f3d6b-138b-47d8-a344-de17f9195053"/>
+				<textElement>
+					<font size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Monthly Dispensation Report]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="66" width="555" height="1" uuid="01f607b4-e4ba-4e58-9183-5875e99a0390"/>
+			</line>
+			<line>
+				<reportElement x="0" y="2" width="555" height="1" uuid="cbdc705a-70c5-4507-aafa-08bf042dafd1"/>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="97" splitType="Stretch">
+			<staticText>
+				<reportElement x="2" y="2" width="187" height="40" uuid="d8be277f-d185-48a7-9ef7-5017f1246ad3"/>
+				<textElement>
+					<font size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[City Pharmacy]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="389" y="28" width="88" height="20" uuid="72aea0e1-766a-42dc-a435-0dbd16a53eed"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[City Pharmacy ,]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="388" y="68" width="142" height="20" uuid="c8fe90d9-e5fc-434c-aaf1-a2eee5134ae4"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Colombo 9.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="68" width="295" height="20" uuid="981658a4-4b64-4fd4-8f29-1780c4216936"/>
+				<textElement>
+					<font size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tel : 0112347546 / 0112438256]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="42" width="295" height="20" uuid="540acb48-10e9-4d2d-bcdf-932e0e2533df"/>
+				<textElement>
+					<font size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Reporting Period: August 1, 2025 - August 31, 2025]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="388" y="51" width="142" height="20" uuid="ae5b0100-5327-4d46-b85f-2ce44a7467a1"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[NO : 33/1A Main streeet,]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement x="19" y="5" width="100" height="20" uuid="e0eb1037-37f2-4407-8c7f-2028720bdc3c"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Customer Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="161" y="5" width="100" height="20" uuid="56cb5de3-c840-459c-a2ce-4ba35a1a073e"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Product Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="314" y="5" width="100" height="20" uuid="667ec87e-712e-461a-b2ee-0fbde2fe4fc3"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Volume Issued]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="455" y="5" width="100" height="20" uuid="1f16e07e-48b0-4b87-9d13-62c2a9b438e2"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total Price]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="1" width="555" height="1" uuid="3c4cd287-219c-43e0-aaba-606330b51ae2"/>
+			</line>
+			<line>
+				<reportElement x="0" y="29" width="555" height="1" uuid="39319dc6-5edd-456a-82ab-0edc921016ff"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="31" splitType="Stretch">
+			<textField>
+				<reportElement x="19" y="4" width="100" height="20" uuid="ae939145-2f99-42a3-9107-6793d2316726"/>
+				<textFieldExpression><![CDATA[$F{customer_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="161" y="4" width="100" height="20" uuid="71e1b475-af41-4a95-a7dc-a238b7ccbaeb"/>
+				<textFieldExpression><![CDATA[$F{product_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="314" y="4" width="100" height="20" uuid="9923937d-e26f-470d-834c-6c74f603674d"/>
+				<textFieldExpression><![CDATA[$F{volume_issued}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="455" y="4" width="100" height="20" uuid="591e24d6-9b61-498f-a510-fb567b75d67f"/>
+				<textFieldExpression><![CDATA[$F{total_price}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="2" y="20" width="553" height="1" uuid="6bc06ce1-4a14-40a7-aaf7-860adf0d395f"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="23" splitType="Stretch">
+			<staticText>
+				<reportElement x="51" y="2" width="100" height="20" uuid="adfab667-e88b-4d22-9de0-a79f4915877b"/>
+				<text><![CDATA[December 9 , 2024]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-2" y="2" width="53" height="20" uuid="70abbf38-3a5a-4ef1-aaf1-d31f5b47437b"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ DATE :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="352" y="2" width="203" height="20" uuid="a05220d1-c988-4b0c-8784-07d7d690ea4f"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ Certified by:....................................]]></text>
+			</staticText>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="26" splitType="Stretch">
+			<textField>
+				<reportElement x="261" y="4" width="76" height="20" uuid="9a482b10-b406-436b-a362-bb8722fe0727"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="146" splitType="Stretch">
+			<staticText>
+				<reportElement x="3" y="7" width="142" height="25" uuid="14b504e2-4c4b-4ef7-81fc-f2ad90301c6b"/>
+				<textElement>
+					<font size="12" isBold="true" isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[Executive Summary
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="25" width="552" height="114" uuid="41a7bb0f-5731-4ca6-917a-e90f5a859e09"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[During this period:
+
+A total of 4 product transactions were recorded across 2 customers.
+The majority of issued products belonged to the Antibiotic and Tablet categories.
+Customer Amal had multiple repeat transactions involving Amoxoline, indicating consistent demand.
+Customer Nimali Perera received a large volume of Paracetamol, likely reflecting seasonal or localized medical needs.]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
